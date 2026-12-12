@@ -1,0 +1,24 @@
+John Deere Global Technology Innovation Network
+
+Moline Technology Innovation Center (MTIC)
+41.476732, -90.420013
+
+John Deere Technology Innovation Center (JDTIC) - Champaign
+40.088962, -88.239270
+
+John Deere Technology Innovation Center (JDTIC) - Ames
+42.041137, -93.665638
+
+European Technology Innovation Center (ETIC)
+49.456953, 7.801259
+
+Asia Technology Innovation Center (ATIC)
+18.512806, 73.926890
+
+Latin America Technology Innovation Center (LATIC)
+-23.008051, -47.117107
+
+China Technology Innovation Center (CTIC)
+39.077408, 117.728238
+
+

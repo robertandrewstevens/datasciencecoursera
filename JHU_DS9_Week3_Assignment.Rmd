@@ -1,0 +1,96 @@
+---
+title: "R Markdown Presentation & Plotly"
+author: "Robert A. Stevens"
+date: '2019-02-18'
+output: ioslides_presentation
+always_allow_html: yes
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE, 
+  comment = NA,
+  warning = FALSE,
+  error = FALSE
+)
+
+library(tidyverse)
+library(plotly)
+```
+
+## A Tale of Two Combines
+
+Source: “Modeling and Analysis of Row Crop Harvesting Patterns by Combines” by A.C. Hansen, Q. Zhang, and T.A. Wilcox, *Transactions of the ASABE*, Vol. 50(1):5-12 (2007)
+
+```{r}
+setwd("~/GitHub/datasciencecoursera/") # user specific - need to edit to run
+filename <- "Corn-harvesting-CAN.csv"
+Combine1 <- read.csv(filename, header = TRUE, as.is = TRUE)
+filename <- "Corn-Harvest-2-CAN.csv"
+Combine2 <- read.csv(filename, header = TRUE, as.is = TRUE)
+Combine2 <- arrange(Combine2, DAYOFMONTH, HOUR, MINUTE, SECOND) # put in the right time order
+Combine1 <- Combine1[ , -c(3:4)] # remove Easting and Northing
+
+Combine2 <- Combine2[ , -c(11)] # remove TIMELAPSE
+
+Combine1$Combine <- 1
+Combine2$Combine <- 2
+Combine12 <- rbind(Combine1, Combine2)
+Combine12$Combine <- as.factor(Combine12$Combine)
+```
+
+## FUEL_KG.HR vs. ENG_SPD color coded by Combine (1 & 2)
+
+```{r, message=FALSE}
+plot_ly(Combine12, x = ~ENG_SPD, y = ~FUEL_KG.HR, type = "scatter", color = ~Combine, 
+        marker = list(alpha = 0.5, size = 2, color = factor(Combine12$Combine, labels = c("red", "green"))))
+```
+
+## FUEL_KG.HR vs. TORQUE color coded by Combine (1 & 2)
+
+```{r, message=FALSE}
+plot_ly(Combine12, x = ~TORQUE, y = ~FUEL_KG.HR, type = "scatter", color = ~Combine,
+         marker = list(alpha = 0.5, size = 2, color = factor(Combine12$Combine, labels = c("red", "green"))))
+```
+
+## ENG_SPD vs. TORQUE color coded by FUEL_KG.HR for Combine 1
+
+```{r, message=FALSE}
+Combine12 %>%
+  dplyr::filter(Combine == 1) %>%
+  plot_ly(x = ~ENG_SPD, y = ~TORQUE, type = "scatter", color = ~FUEL_KG.HR)
+```
+
+## ENG_SPD vs. TORQUE color coded by FUEL_KG.HR for Combine 2
+
+```{r, message=FALSE}
+Combine12 %>%
+  dplyr::filter(Combine == 2) %>%
+  plot_ly(x = ~ENG_SPD, y = ~TORQUE, type = "scatter", color = ~FUEL_KG.HR)
+```
+
+## ENG_SPD vs. TORQUE vs.  FUEL_KG.HR color coded by Combine (1 & 2)
+
+```{r, message=FALSE}
+plot_ly(data = Combine12, x = ~ENG_SPD, y = ~TORQUE, z = ~FUEL_KG.HR,
+        type = "scatter3d", marker = list(size = 1, color = factor(Combine12$Combine, labels = c("red", "green"))))
+
+```
+
+## FUEL_KG.HR vs. TIME color coded by Combine (1 & 2)
+
+```{r, message=FALSE}
+plot_ly(data = Combine12, x = ~TIME, y = ~FUEL_KG.HR, color = ~Combine, type = "scatter", mode = "lines")
+```
+
+## FUEL_KG.HR Histogram color coded by Combine (1 & 2)
+
+```{r, message=FALSE}
+plot_ly(data = Combine12, x = ~FUEL_KG.HR, type = "histogram", color = ~Combine)
+```
+
+## FUEL_KG.HR Boxplot color coded by Combine (1 & 2)
+
+```{r, message=FALSE}
+plot_ly(data = Combine12, y = ~FUEL_KG.HR, color = ~Combine, type = "box")
+```
